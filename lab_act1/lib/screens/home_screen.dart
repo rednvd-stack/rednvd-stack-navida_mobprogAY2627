@@ -1,8 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
+import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,6 +16,12 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  final _titles = const [
+    'facebook',
+    'Notifications',
+    'Profile',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,17 +29,47 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: 'facebook',
+          text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: FB_PRIMARY,
           fontFamily: 'Klavika',
+          fontWeight: FontWeight.bold,
         ),
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[
-          NewsFeedScreen(),
-          Center(child: Text('Notifications')),
+        children: [
+          const NewsFeedScreen(),
+          const NotificationScreen(),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(40),
+                  backgroundColor: FB_LIGHT_PRIMARY,
+                  child: Icon(
+                    Icons.person,
+                    size: ScreenUtil().setSp(45),
+                    color: FB_DARK_PRIMARY,
+                  ),
+                ),
+                SizedBox(height: ScreenUtil().setHeight(12)),
+                CustomText(
+                  text: 'Alfred Navida',
+                  fontSize: ScreenUtil().setSp(20),
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
+                SizedBox(height: ScreenUtil().setHeight(4)),
+                CustomText(
+                  text: 'BSIT - National University',
+                  fontSize: ScreenUtil().setSp(14),
+                  color: Colors.grey,
+                ),
+              ],
+            ),
+          ),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -41,18 +78,20 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         onTap: _onTappedBar,
-        selectedItemColor: FB_PRIMARY,
-        currentIndex: _selectedIndex,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
+        selectedItemColor: FB_PRIMARY,
+        currentIndex: _selectedIndex,
       ),
     );
   }
