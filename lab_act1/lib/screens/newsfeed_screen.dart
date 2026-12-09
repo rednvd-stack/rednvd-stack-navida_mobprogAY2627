@@ -1,96 +1,47 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
 
-  final posts = const [
-    {
-      'userName': 'Cyrus Robles',
-      'postContent': 'Kamusta! Ready for Lab Activity 2A in Mobile Programming.',
-      'numOfLikes': 100,
-      'hasImage': false,
-      'date': 'October 11',
-    },
-    {
-      'userName': 'Roben Juanatas',
-      'postContent': 'Kicking off the holiday season with ICpEP-NCR!',
-      'numOfLikes': 200,
-      'hasImage': true,
-      'date': 'December 2',
-    },
-    {
-      'userName': 'Maria Santos',
-      'postContent': 'Just finished refactoring our custom widgets for cleaner code.',
-      'numOfLikes': 85,
-      'hasImage': false,
-      'date': 'November 15',
-    },
-    {
-      'userName': 'John Reyes',
-      'postContent': 'Testing responsive layouts across different screen sizes with ScreenUtil.',
-      'numOfLikes': 142,
-      'hasImage': true,
-      'date': 'November 18',
-    },
-    {
-      'userName': 'Angela Cruz',
-      'postContent': 'Minimalist color palettes make mobile interfaces so much easier to read.',
-      'numOfLikes': 94,
-      'hasImage': false,
-      'date': 'November 19',
-    },
-    {
-      'userName': 'Kevin Mendoza',
-      'postContent': 'Late night debugging session paid off—zero compilation errors!',
-      'numOfLikes': 176,
-      'hasImage': true,
-      'date': 'November 20',
-    },
-    {
-      'userName': 'Patricia Lim',
-      'postContent': 'Excited for the upcoming CCIT student hackathon next month.',
-      'numOfLikes': 128,
-      'hasImage': false,
-      'date': 'November 21',
-    },
-    {
-      'userName': 'Daniel Garcia',
-      'postContent': 'ListView.builder makes rendering large feeds smooth and efficient.',
-      'numOfLikes': 210,
-      'hasImage': true,
-      'date': 'November 22',
-    },
-    {
-      'userName': 'Sophia Tan',
-      'postContent': 'Good luck to everyone presenting their project prototypes this week!',
-      'numOfLikes': 67,
-      'hasImage': false,
-      'date': 'November 24',
-    },
-    {
-      'userName': 'Mark Villanueva',
-      'postContent': 'Always commit to a dedicated feature branch before pushing updates.',
-      'numOfLikes': 153,
-      'hasImage': true,
-      'date': 'November 25',
-    },
-  ];
-
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: posts.length,
-      itemBuilder: (context, index) {
-        final post = posts[index];
-        return NewsFeedCard(
-          userName: post['userName'] as String,
-          postContent: post['postContent'] as String,
-          numOfLikes: post['numOfLikes'] as int,
-          hasImage: post['hasImage'] as bool,
-          date: post['date'] as String,
-        );
-      },
+    return ListView(
+      children: const [
+        PostCard(
+          userName: 'Alfred Navida',
+          postContent:
+              'Late night grind on my laptop trying to finish all my requirements.',
+          numOfLikes: 45,
+          date: '2 hrs ago',
+          profileImageUrl: 'https://picsum.photos/seed/navida_avatar/200/200',
+          imageUrl: 'https://picsum.photos/id/180/600/400',
+        ),
+        PostCard(
+          userName: 'Cyrus Rj Robles',
+          postContent: 'Hanging out with this cute puppy over the weekend.',
+          numOfLikes: 89,
+          date: '4 hrs ago',
+          profileImageUrl: 'https://picsum.photos/seed/navida_user2/200/200',
+          imageUrl: 'https://picsum.photos/id/237/600/400',
+        ),
+        PostCard(
+          userName: 'NU CCIT Manila',
+          postContent: 'Stay sharp and focused this semester, Nationalians!',
+          numOfLikes: 120,
+          date: '5 hrs ago',
+          profileImageUrl: 'assets/images/NUCCITLogo_Black.png',
+          imageUrl: 'assets/images/download.jpg',
+        ),
+        PostCard(
+          userName: 'Mark Santos',
+          postContent: 'Anyone free to review later after class?',
+          numOfLikes: 12,
+          date: '1 day ago',
+          profileImageUrl: '',
+          imageUrl: '',
+        ),
+      ],
     );
   }
 }

@@ -3,11 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 import 'screens/notification_screen.dart';
+import 'screens/profile_screen.dart';
 
-void main() => runApp(const NavidaFacebook());
+void main() {
+  runApp(const FacebookReplication());
+}
 
-class NavidaFacebook extends StatelessWidget {
-  const NavidaFacebook({super.key});
+class FacebookReplication extends StatelessWidget {
+  const FacebookReplication({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +21,13 @@ class NavidaFacebook extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'facebook',
+          title: 'pissed bowk',
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsFeedScreen(),
             '/home': (context) => const HomeScreen(),
             '/notifications': (context) => const NotificationScreen(),
+            '/profile': (context) => const ProfileScreen(),
           },
         );
       },
